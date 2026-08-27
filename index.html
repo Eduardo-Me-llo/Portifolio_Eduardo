@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eduardo de Mello Neto | Portfólio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050505;
+            --surface-color: rgba(20, 20, 25, 0.7);
+            --primary-glow: #00f0ff;
+            --secondary-glow: #7000ff;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 15% 50%, rgba(0, 240, 255, 0.05), transparent 25%),
+                              radial-gradient(circle at 85% 30%, rgba(112, 0, 255, 0.05), transparent 25%);
+        }
+
+        h1, h2, h3, .nav-logo {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--text-main);
+            text-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-glow);
+            text-shadow: 0 0 8px var(--primary-glow);
+        }
+
+        /* Sections */
+        section {
+            padding: 120px 10%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-left: 4px solid var(--primary-glow);
+            padding-left: 15px;
+        }
+
+        /* Hero */
+        #home {
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .profile-pic-container {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin-bottom: 30px;
+        }
+
+        .profile-pic {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-glow);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .highlight {
+            background: linear-gradient(90deg, var(--primary-glow), var(--secondary-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-title .tagline {
+            font-size: 2rem;
+            color: var(--text-main);
+            display: block;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--primary-glow);
+            border-radius: 5px;
+            font-family: 'Space Grotesk', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .btn.primary:hover {
+            background: var(--primary-glow);
+            color: var(--bg-color);
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        .btn.secondary {
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .btn.secondary:hover {
+            border-color: rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Habilidades (Tech Stack) */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: center;
+            max-width: 800px;
+        }
+
+        .skill-badge {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            transition: 0.3s;
+        }
+
+        .skill-badge:hover {
+            border-color: var(--secondary-glow);
+            box-shadow: 0 0 15px rgba(112, 0, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Sobre e Jornada */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 60px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 14px;
+            top: 5px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--bg-color);
+            border: 2px solid var(--secondary-glow);
+            box-shadow: 0 0 10px var(--secondary-glow);
+        }
+
+        .timeline-item h3 {
+            font-size: 1.5rem;
+            color: var(--text-main);
+            margin-bottom: 5px;
+        }
+
+        .timeline-item h4 {
+            font-size: 1rem;
+            color: var(--primary-glow);
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+
+        .timeline-item p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* Projetos */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--surface-color);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px;
+            transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-glow);
+            box-shadow: 0 10px 40px rgba(0, 240, 255, 0.15);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .project-card:hover .project-img img {
+            transform: scale(1.05);
+        }
+
+        .project-content {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .project-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+            letter-spacing: 0.5px;
+        }
+
+        .project-card p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            flex-grow: 1;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            padding: 4px 10px;
+            background: rgba(0, 240, 255, 0.05);
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: var(--primary-glow);
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            font-weight: 500;
+        }
+
+        .project-link {
+            padding: 10px 20px;
+            background: transparent;
+            color: var(--primary-glow);
+            border: 1px solid var(--primary-glow);
+            border-radius: 4px;
+            font-family: 'Space Grotesk', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            text-align: center;
+            width: 100%;
+        }
+
+        .project-link:hover {
+            background: var(--primary-glow);
+            color: var(--bg-color);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+        }
+
+        /* Contato Footer */
+        #contato {
+            min-height: auto;
+            padding: 80px 10%;
+            text-align: center;
+            background: linear-gradient(to top, rgba(0, 240, 255, 0.05), transparent);
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-item:hover {
+            color: var(--primary-glow);
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.8rem; }
+            .hero-title .tagline { font-size: 1.6rem; }
+            nav { padding: 15px 20px; }
+            nav ul { display: none; }
+            section { padding: 100px 5%; }
+            .hero-btns { flex-direction: column; width: 100%; }
+            .btn { width: 100%; justify-content: center; }
+            .contact-info { flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-logo">EN.</div>
+        <ul>
+            <li><a href="#home">Início</a></li>
+            <li><a href="#sobre">Jornada</a></li>
+            <li><a href="#projetos">Projetos</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
+    </nav>
+
+    <section id="home">
+        <div class="profile-pic-container fade-in">
+            <img src="foto-eduardo.png" alt="Eduardo de Mello Neto" class="profile-pic">
+        </div>
+        <h1 class="hero-title fade-in">
+            Eduardo de Mello Neto
+            <span class="tagline highlight">Desenvolvedor & Product Owner</span>
+        </h1>
+        <p class="hero-subtitle fade-in">Sistemas de Informação | Transformando processos complexos em soluções digitais inteligentes. Atuando com Banco de Dados, Integração Web e Gestão de Projetos de TI.</p>
+        
+        <div class="skills-container fade-in">
+            <span class="skill-badge">Python</span>
+            <span class="skill-badge">Java</span>
+            <span class="skill-badge">C</span>
+            <span class="skill-badge">HTML/CSS/JS</span>
+            <span class="skill-badge">PostgreSQL & MySQL</span>
+            <span class="skill-badge">BPMN</span>
+            <span class="skill-badge">Oracle Cloud</span>
+        </div>
+
+        <div class="hero-btns fade-in" style="margin-top: 40px;">
+            <a href="#projetos" class="btn primary">Explorar Projetos</a>
+            <a href="https://github.com/Eduardo-Me-llo" target="_blank" class="btn secondary">GitHub</a>
+            <a href="https://www.linkedin.com/in/eduardo-mello-342ab322b/" target="_blank" class="btn secondary">LinkedIn</a>
+        </div>
+    </section>
+
+    <section id="sobre">
+        <h2 class="section-title fade-in">Minha Jornada</h2>
+        <div class="timeline">
+            
+            <div class="timeline-item fade-in">
+                <h3>FGV IBRE</h3>
+                <h4>Estágio em Tecnologia da Informação (Atualmente)</h4>
+                <p>Atuação como Product Owner (PO), integrando a área de negócios aos desenvolvedores. Responsável pelo mapeamento (BPMN), documentação de processos institucionais e garantia na entrega de produtos de software de alto valor.</p>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <h3>Experiências Anteriores</h3>
+                <h4>AEON Security, Lymtech & INSS</h4>
+                <p>Bagagem técnica sólida construída através do suporte a infraestruturas de TI, criação de APIs com Oracle Integration Cloud, modelagem de dados no Oracle Fusion (BI Publisher) e manutenção de sistemas complexos de monitoramento (Digifort) e gestão documental governamental (SEI).</p>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <h3>Universidade La Salle (UNILASALLE)</h3>
+                <h4>Graduação em Sistemas de Informação (Jan/2022 - Jul/2026)</h4>
+                <p>Formação acadêmica com forte base em arquitetura de software, estruturação de banco de dados e gestão de tecnologia da informação.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="projetos">
+        <h2 class="section-title fade-in">Laboratório & Projetos</h2>
+        <div class="projects-grid">
+            
+            <!-- Projeto 1: CRM TCC -->
+            <div class="project-card fade-in">
+                <div class="project-img">
+                    <img src="Captura de tela 2026-06-08 133604.jpg" alt="CRM SaaS Dashboard">
+                </div>
+                <div class="project-content">
+                    <h3>SaaS CRM Multi Empresa (B2B)</h3>
+                    <p>Sistema Customer Relationship Management desenvolvido como TCC. Arquitetura Multi-Tenant focada na gestão B2B escalável e customizável para empresas.</p>
+                    <div class="tags">
+                        <span class="tag">Web Architecture</span>
+                        <span class="tag">Database</span>
+                        <span class="tag">B2B SaaS</span>
+                    </div>
+                    <a href="https://crm-tcc.vercel.app/" target="_blank" class="project-link">Visitar Aplicação</a>
+                </div>
+            </div>
+
+            <!-- Projeto 2: Aventure-se -->
+            <div class="project-card fade-in">
+                <div class="project-img">
+                    <img src="Captura de tela 2026-08-27 135915.jpg" alt="Aventure-se Landing Page">
+                </div>
+                <div class="project-content">
+                    <h3>Aventure-se - Portal Web</h3>
+                    <p>Landing page moderna e imersiva para portal de ecoturismo e aventura. Foco extremo em UI/UX, interações fluidas e responsividade.</p>
+                    <div class="tags">
+                        <span class="tag">HTML/CSS/JS</span>
+                        <span class="tag">UI/UX Design</span>
+                        <span class="tag">Front-end</span>
+                    </div>
+                    <a href="https://aventure-se.vercel.app/" target="_blank" class="project-link">Visitar Projeto</a>
+                </div>
+            </div>
+
+            <!-- Projeto 3: Vote Online -->
+            <div class="project-card fade-in">
+                <div class="project-img">
+                    <img src="Captura de tela 2026-08-26 154805.png" alt="Vote Online Platform">
+                </div>
+                <div class="project-content">
+                    <h3>Vote Online - Plataforma</h3>
+                    <p>Sistema de votação digital seguro. Foco em integridade de dados, estruturação lógica de autenticação e usabilidade intuitiva para o usuário.</p>
+                    <div class="tags">
+                        <span class="tag">Java</span>
+                        <span class="tag">Segurança</span>
+                        <span class="tag">Full-Stack</span>
+                    </div>
+                    <a href="https://vote-online-agora.vercel.app/" target="_blank" class="project-link">Visitar Aplicação</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contato">
+        <h2 class="section-title fade-in" style="border: none; padding: 0; margin-bottom: 20px;">Vamos Conversar?</h2>
+        <p class="hero-subtitle fade-in" style="margin: 0 auto;">Aberto a novas oportunidades, conexões e projetos inovadores.</p>
+        
+        <div class="contact-info fade-in">
+            <a href="mailto:edumello1001@gmail.com" class="contact-item">edumello1001@gmail.com</a>
+            <a href="tel:+5521976667019" class="contact-item">+55 21 97666-7019</a>
+            <a href="https://www.linkedin.com/in/eduardo-mello-342ab322b/" target="_blank" class="contact-item">LinkedIn</a>
+            <a href="https://github.com/Eduardo-Me-llo" target="_blank" class="contact-item">GitHub</a>
+        </div>
+    </section>
+
+    <script>
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach((element) => observer.observe(element));
+    </script>
+</body>
+</html>
